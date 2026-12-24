@@ -36,8 +36,6 @@ class ChessStorage {
 
   void savePosition(string fen);
   string loadPosition();
-  void savePosition(string fen);
-  string loadPosition();
   void appendGameLog(string text);
 
 
