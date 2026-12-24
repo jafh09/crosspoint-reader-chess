@@ -10,7 +10,7 @@ using namespace std;
 
 #include "ChessMenuActivity.h"
 
-const string BASE_PATH = "/.chess";
+const string BASE_PATH = "/chess";
 const string CONFIG_FILE = BASE_PATH + "/config.json";
 const string MODE_FILE = BASE_PATH + "/mode.json";
 const string POSITION_FILE = BASE_PATH + "/position.fen";
