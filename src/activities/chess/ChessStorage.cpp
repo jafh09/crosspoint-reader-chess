@@ -135,6 +135,13 @@ string ChessStorage::loadPosition() {
   return string(buffer);
 }
 
+void ChessStorage::appendGameLog(string text) {
+  auto file = Storage.open((BASE_PATH + "/games.txt").c_str(), O_WRITE | O_CREAT | O_APPEND);
+  if (!file) return;
+  file.write(text.c_str(), text.size());
+  file.close();
+}
+
 void ChessStorage::savePuzzleIndex(string level, int index) {
   LOG_DBG("CHESS", "Saving puzzle index %s %i in %s", level.c_str(), index, INDEX_FILE.c_str());
   JsonDocument doc;
