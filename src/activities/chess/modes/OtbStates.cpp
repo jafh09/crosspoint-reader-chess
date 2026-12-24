@@ -46,6 +46,8 @@ OtbMoveState::OtbMoveState(ChessActivity* activity) : OtbState(activity) { activ
 
 ChessState* OtbMoveState::move(Chess::Move move) {
   activity->board.make(move);
+  string side = (activity->board.turn == Chess::Black) ? "White: " : "Black: ";
+  activity->storage.appendGameLog(side + Chess::Print::move(move) + "\n");
   activity->storage.savePosition(Chess::Print::fen(activity->board));
 
   if (activity->game.result() != Chess::Game::Ongoing) {
