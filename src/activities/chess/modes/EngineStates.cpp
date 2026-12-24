@@ -108,6 +108,7 @@ EngineRunningState::EngineRunningState(ChessActivity* activity, bool reset) : En
 
     if (activity->pov == Chess::Black) {
       playAiMove(activity);
+      activity->storage.appendGameLog("Bot: " + Chess::Print::move(activity->board.last) + "\n");
     }
 
   } else {
