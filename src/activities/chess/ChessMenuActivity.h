@@ -23,7 +23,7 @@ class ChessMenuActivity final : public Activity {
   vector<tuple<uint8_t, string, vector<string>>> items = {
       {PUZZLE_MIX, "Solve Puzzles", {"normal", "easier", "harder", "easiest", "hardest"}},
       {DAILY_PUZZLE, "Solve Daily Puzzle", {}},
-      {ENGINE, "Play vs Engine", {"Random"}},
+      {ENGINE, "Play vs Engine", {"Random", "Easy", "Medium", "Hard", "Impossible"}},
       {OTB, "Play vs Friend", {}},
       {PIECE_SET, "Change Piece Set", {"default"}},
   };
