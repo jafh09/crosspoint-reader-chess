@@ -101,7 +101,7 @@ EngineRunningState::EngineRunningState(ChessActivity* activity, bool reset) : En
 
   if (reset) {
     activity->infoText = "Good luck";
-    Chess::Parse::fen(Chess::StartingPosition, activity->board);
+    Chess::Parse::fen(Chess::StartingPosition, activity->board);    activity->storage.appendGameLog("\n=== New Game vs " + activity->level + " ===\n");
 
     srand(time(0));
     activity->pov = (rand() % 2) ? Chess::White : Chess::Black;
@@ -119,6 +119,7 @@ EngineRunningState::EngineRunningState(ChessActivity* activity, bool reset) : En
 
 ChessState* EngineRunningState::move(Chess::Move move) {
   activity->board.make(move);
+  activity->storage.appendGameLog("You: " + Chess::Print::move(move) + "  ");
 
   if (activity->game.result() != Chess::Game::Ongoing) {
     delete this;
@@ -129,6 +130,7 @@ ChessState* EngineRunningState::move(Chess::Move move) {
   activity->requestUpdateAndWait();
 
   playAiMove(activity);
+  activity->storage.appendGameLog("Bot: " + Chess::Print::move(activity->board.last) + "\n");
   activity->infoText = "Your turn";
 
   if (activity->game.result() != Chess::Game::Ongoing) {
