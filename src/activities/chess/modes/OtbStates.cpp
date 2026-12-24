@@ -30,6 +30,9 @@ OtbStartState::OtbStartState(ChessActivity* activity, bool reset) : OtbMoveState
 
   activity->pov = activity->board.turn;
   activity->infoText = "Let's go";
+  if (reset) {
+    activity->storage.appendGameLog("\n=== New Game vs Friend ===\n");
+  }
 
   activity->btnLeft = "";
   if (fen == Chess::StartingPosition) {
